@@ -98,6 +98,6 @@ jobs:
           oc project prathamgodkar-dev
       - name: Deploy with Helm
         run: |
-          helm upgrade --install devops-demo-3 ./helm/dotnet-devops-demo -f ./helm/dotnet-devops-demo/values-openshift.yaml \
+          helm upgrade --install devops-demo-3 ./helm -f ./helm/values-openshift.yaml \
               --set image.tag=${{ github.sha }} \
               --wait --timeout 3m
