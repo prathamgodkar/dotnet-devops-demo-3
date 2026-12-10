@@ -94,7 +94,7 @@ jobs:
           oc: 'stable'
       - name: Log in to OpenShift Sandbox
         run: |
-          oc login --token=${{ secrets.OPENSHIFT_TOKEN }} --server=${{ secrets.OPENSHIFT_SERVER }} --insecure-skip 
+          oc login --token=${{ secrets.OPENSHIFT_TOKEN }} --server=${{ secrets.OPENSHIFT_SERVER }}  --insecure-skip-tls-verify=true 
           oc project prathamgodkar-dev
       - name: Deploy with Helm
         run: |
