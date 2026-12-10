@@ -63,14 +63,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Build and push container image
         uses: docker/build-push-action@v6
         with:
@@ -103,4 +101,3 @@ jobs:
           helm upgrade --install devops-demo-2 ./helm/dotnet-devops-demo -f ./helm/dotnet-devops-demo/values-openshift.yaml \
               --set image.tag=${{ github.sha }} \
               --wait --timeout 3m
-   
